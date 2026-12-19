@@ -1,3 +1,4 @@
+from pathlib import Path
 import pygame as pg
 
 class Renderer:
@@ -26,7 +27,12 @@ class Renderer:
         scene_texts = texts.get(scene_name, [])
 
         for text_data in scene_texts:
-            font = pg.font.Font('assets/font/'+text_data["font"]["font"]+'.ttf', text_data["font"]["size"])
+            font_path = (
+                Path(__file__).parent.parent
+                / "assets" / "font"
+                / (text_data["font"]["font"] + ".ttf")
+            )
+            font = pg.font.Font(str(font_path), text_data["font"]["size"])
             text = font.render(self.game.language_manager.t(text_data.get('content')), True, text_data["font"]["color"])
 
             pos = (int(self.game.SCREEN_SIZE[0]/2)+text_data["position"][0], int(self.game.SCREEN_SIZE[1]/2)+text_data["position"][1])

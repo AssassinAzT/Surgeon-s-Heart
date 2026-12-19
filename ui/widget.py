@@ -1,7 +1,6 @@
-
+from pathlib import Path
 import pygame as pg
 import os
-
 
 class Widget:
     def __init__(self, game, config):
@@ -49,8 +48,9 @@ class Widget:
         text_content = self.config["text"]
 
         font = pg.font.Font(
-            os.path.join(
-                "assets", "font", text_content["font"] + ".ttf"
+            str(
+                Path(__file__).parent.parent
+                / "assets" / "font" / (text_content["font"] + ".ttf")
             ),
             text_content["size"]
         )
@@ -73,8 +73,9 @@ class Widget:
         text_content = self.config["label"]
         
         font = pg.font.Font(
-            os.path.join(
-                "assets", "font", text_content["font"] + ".ttf"
+            str(
+                Path(__file__).parent.parent
+                / "assets" / "font" / (text_content["font"] + ".ttf")
             ),
             text_content["size"]
         )

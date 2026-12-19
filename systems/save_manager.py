@@ -1,14 +1,30 @@
 import json
 import os
+import sys
+from pathlib import Path
+
 
 class SaveManager:
     def __init__(self, game) -> None:
-        self.game=game
+        self.game = game
+
+        if sys.platform == "android":
+            save_dir = Path(os.environ["ANDROID_PRIVATE"]) / "saves"
+        else:
+            save_dir = Path(__file__).parent.parent / "saves"
+
+        save_dir.mkdir(parents=True, exist_ok=True)
+        self.save_dir = save_dir
 
     def saveFile(self, data, slot):
-        with open(os.path.join('saves', f'save_{slot}'), 'w') as f:
+        path = self.save_dir / f"save_{slot}.json"
+
+        with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f)
 
     def loadFile(self, slot):
-        with open(os.path.join('saves', f'save_{slot}'), 'r') as f:
+        path = self.save_dir / f"save_{slot}.json"
+
+        with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
+

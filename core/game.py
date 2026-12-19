@@ -1,4 +1,5 @@
 import pygame as pg
+import sys
 
 #? SYSTEMS
 from systems import (asset_manager, audio_manager, save_manager, screen_manager, renderer, language_manager)
@@ -9,14 +10,15 @@ class Game:
     def __init__(self) -> None:
         pg.init()
 
-        self.screen = pg.display.set_mode(
-            (1920, 1080)
-        )
+        if sys.platform == "android":
+            self.screen = pg.display.set_mode((0,0), pg.FULLSCREEN)
+        else:
+            self.screen = pg.display.set_mode((1920, 1080))
 
         self.clock = pg.time.Clock()
         self.running = True
 
-        self.SCREEN_SIZE=pg.display.get_desktop_sizes()[0]
+        self.SCREEN_SIZE=self.screen.get_size()
 
         self.config = config_manager.ConfigManager()
 
