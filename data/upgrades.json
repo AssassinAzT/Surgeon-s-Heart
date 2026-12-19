@@ -1,0 +1,46 @@
+{
+  "icons": {
+    "cash": "cash_upgrade_0.png",
+    "steady_heart": "steady_heart_upgrade_0.png"
+  },
+  "cash_upgrades": [
+    {
+      "id": "first_heart",
+      "image": "unlock_heart",
+      "grid": [0, 0],
+      "cost": 0,
+      "action": {
+        "effect": "unlock_heart",
+        "strength": 1,
+        "title": "Unlock The Heart"
+      },
+      "bought": false
+    },
+    {
+      "id": "steady_heart_1",
+      "image": "steady_heart",
+      "grid": [0, 1],
+      "cost": 20,
+      "action": {
+        "effect": "lower_bpm_range",
+        "strength": -1,
+        "title": "BPM changes less"
+      },
+      "requirements": ["first_heart"],
+      "bought": false
+    },
+    {
+      "id": "cash_upgrade_1",
+      "image": "cash",
+      "grid": [-1, 0],
+      "cost": 50,
+      "action": {
+        "effect": "multiply_cash",
+        "strength": 1.5,
+        "title": "1.5x Cash"
+      },
+      "requirements": ["first_heart"],
+      "bought": false
+    }
+  ]
+}

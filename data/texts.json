@@ -1,0 +1,38 @@
+{
+    "title": [
+        {
+            "content": "title_screen",
+            "position":  [-850, -500],
+            "font": {
+                "font": "Silkscreen-Regular",
+                "size": 20,
+                "color": [255,255,255]
+            },
+            "align": "center"
+        }
+    ],
+    "options": [
+        {
+            "content": "options",
+            "position":  [-850, -500],
+            "font": {
+                "font": "Silkscreen-Regular",
+                "size": 20,
+                "color": [255,255,255]
+            },
+            "align": "center"
+        }
+    ],
+    "save_slots": [
+        {
+            "content": "save_slots",
+            "position":  [-850, -500],
+            "font": {
+                "font": "Silkscreen-Regular",
+                "size": 20,
+                "color": [255,255,255]
+            },
+            "align": "center"
+        }
+    ]
+}

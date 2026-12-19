@@ -1,0 +1,366 @@
+{
+    "title": [
+        {
+            "id": "start",
+            "type": "button",
+            "pos": [0, 0],
+            "scale": 7,
+            "image": "btn_bg1",
+            "text": {
+                "content": "start",
+                "font": "Silkscreen-Regular",
+                "size": 110,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "open_scene",
+                    "args": "save_slots"
+                }
+            }
+        },
+        {
+            "id": "options",
+            "type": "button",
+            "pos": [0, 160],
+            "scale": 6,
+            "image": "btn_bg1",
+            "text": {
+                "content": "options",
+                "font": "Silkscreen-Regular",
+                "size": 90,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "open_scene",
+                    "args": "options"
+                }
+            }
+        },
+        {
+            "id": "quit",
+            "type": "button",
+            "pos": [0, 310],
+            "scale": 5.5,
+            "image": "btn_bg1",
+            "text": {
+                "content": "quit",
+                "font": "Silkscreen-Regular",
+                "size": 80,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "quit_game"
+                }
+            }
+        }
+    ],
+    "options": [
+        {
+            "id": "return",
+            "type": "button",
+            "pos": [-100, -120],
+            "scale": 1,
+            "image": "return",
+            "label": {
+                "content": "return",
+                "font": "Silkscreen-Regular",
+                "size": 50,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "go_back"
+                }
+            }
+        },
+        {
+            "id": "music",
+            "type": "toggle",
+            "pos": [-600, 0],
+            "scale": 2,
+            "image": "toggle_true",
+            "checked": true,
+            "label": {
+                "content": "options.music",
+                "font": "Silkscreen-Regular",
+                "size": 50,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "toggle",
+                    "args": {
+                        "type": "audio",
+                        "args": "music"
+                    }
+                }
+            }
+        },
+        {
+            "id": "sounds",
+            "type": "toggle",
+            "pos": [-600, 100],
+            "scale": 2,
+            "image": "toggle_true",
+            "checked": true,
+            "label": {
+                "content": "options.sounds",
+                "font": "Silkscreen-Regular",
+                "size": 50,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "toggle",
+                    "args": {
+                        "type": "audio",
+                        "args": "sounds"
+                    }
+                }
+            }
+        },
+        {
+            "id": "language",
+            "type": "switch",
+            "pos": [-600, 200],
+            "scale": 2,
+            "image": "switch_bg1",
+            "value": "en",
+            "options": ["en", "pl"],
+            "text": {
+                "content": "en",
+                "font": "Silkscreen-Regular",
+                "size": 40,
+                "color": [112, 4, 39],
+                "align": "center"
+            },
+            "label": {
+                "content": "options.language",
+                "font": "Silkscreen-Regular",
+                "size": 50,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "switch",
+                    "args": {
+                        "type": "language"
+                    }
+                }
+            }
+        }
+    ],
+    "start": [
+        {
+            "id": "return",
+            "type": "button",
+            "pos": [215, -120],
+            "scale": 1,
+            "image": "return",
+            "action": "return"
+        },
+        {
+            "id": "save_slot1",
+            "type": "button",
+            "pos": [-500, 200],
+            "scale": 3.5,
+            "image": "save_bg",
+            "action": {
+                "onclick": {
+                    "function": "select_save_slot",
+                    "args": 1
+                }
+            },
+            "texts": [
+                {
+                    "id": "title",
+                    "content": "SAVE #1",
+                    "font": "Silkscreen-Regular",
+                    "size": 50,
+                    "color": [112, 4, 39],
+                    "align": "center",
+                    "offset": [0, -105]
+                },
+                {
+                    "id": "days",
+                    "content": "DAYS",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [112, 4, 39],
+                    "align": "left",
+                    "offset": [-95, -50]
+                },
+                {
+                    "id": "days_value",
+                    "bind": "days",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [112, 4, 39],
+                    "align": "right",
+                    "offset": [95, -50]
+                },
+                {
+                    "id": "progress",
+                    "bind": "progress",
+                    "suffix": "%",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [90, 0, 35],
+                    "align": "center",
+                    "offset": [0, 95]
+                }
+            ]
+        },
+        {
+            "id": "save_slot2",
+            "type": "button",
+            "pos": [0, 200],
+            "scale": 3.5,
+            "image": "save_bg",
+            "action": {
+                "onclick": {
+                    "function": "select_save_slot",
+                    "args": 2
+                }
+            },
+            "texts": [
+                {
+                    "id": "title",
+                    "content": "SAVE #2",
+                    "font": "Silkscreen-Regular",
+                    "size": 50,
+                    "color": [112, 4, 39],
+                    "align": "center",
+                    "offset": [0, -105]
+                },
+                {
+                    "id": "days",
+                    "content": "DAYS",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [112, 4, 39],
+                    "align": "left",
+                    "offset": [-95, -50]
+                },
+                {
+                    "id": "days_value",
+                    "bind": "days",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [112, 4, 39],
+                    "align": "right",
+                    "offset": [95, -50]
+                },
+                {
+                    "id": "progress",
+                    "bind": "progress",
+                    "suffix": "%",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [90, 0, 35],
+                    "align": "center",
+                    "offset": [0, 95]
+                }
+            ]
+        },
+        {
+            "id": "save_slot3",
+            "type": "button",
+            "pos": [500, 200],
+            "scale": 3.5,
+            "image": "save_bg",
+            "action": {
+                "onclick": {
+                    "function": "select_save_slot",
+                    "args": 3
+                }
+            },
+            "texts": [
+                {
+                    "id": "title",
+                    "content": "SAVE #3",
+                    "font": "Silkscreen-Regular",
+                    "size": 50,
+                    "color": [112, 4, 39],
+                    "align": "center",
+                    "offset": [0, -105]
+                },
+                {
+                    "id": "days",
+                    "content": "DAYS",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [112, 4, 39],
+                    "align": "left",
+                    "offset": [-95, -50]
+                },
+                {
+                    "id": "days_value",
+                    "bind": "days",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [112, 4, 39],
+                    "align": "right",
+                    "offset": [95, -50]
+                },
+                {
+                    "id": "progress",
+                    "bind": "progress",
+                    "suffix": "%",
+                    "font": "Silkscreen-Regular",
+                    "size": 32,
+                    "color": [90, 0, 35],
+                    "align": "center",
+                    "offset": [0, 95]
+                }
+            ]
+        },
+        {
+            "id": "return",
+            "type": "button",
+            "pos": [-100, -120],
+            "scale": 1,
+            "image": "return",
+            "text": {
+                "content": "            Return",
+                "font": "Silkscreen-Regular",
+                "size": 50,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": {
+                "onclick": {
+                    "function": "go_back"
+                }
+            }
+        }
+
+    ],
+    "upgradePhase": [
+        {
+            "id": "start_round",
+            "type": "button",
+            "pos": [0, 400],
+            "scale": 3,
+            "image": "btn_bg1",
+            "text": {
+                "content": "Start Round",
+                "font": "Silkscreen-Regular",
+                "size": 32,
+                "color": [184, 50, 92],
+                "align": "center"
+            },
+            "action": "start_round"
+        }
+    ]
+}

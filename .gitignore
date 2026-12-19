@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# VS Code
+.vscode/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Buildozer / Android
+.buildozer/
+bin/
+*.apk
+*.aab/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

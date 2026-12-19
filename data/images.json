@@ -1,0 +1,68 @@
+{ 
+    "assets": {
+        "title_part_1": "title_part_1.png",
+        "title_part_2": "title_part_2.png",
+        "title_part_3": "title_part_3.png",
+        "return":       "return.png",
+        "save_bg":      "save_bg.png",
+        "btn_bg1":      "btn_bg1.png",
+        "toggle_false": "toggle_false.png",
+        "toggle_true":  "toggle_true.png",
+        "switch_bg1":   "switch_bg1.png"
+    },
+    "scenes": {
+
+        "title": [
+            {
+                "id": "title_part_1",
+                "position": [-400, -200],
+                "scale": 1
+            },
+            {
+                "id": "title_part_2",
+                "position": [490, -200],
+                "scale": 0.8
+            },
+            {
+                "id": "title_part_3",
+                "position": [90, -200],
+                "scale": 0.5
+            }
+    
+        ],
+        "options": [
+            {
+                "id": "title_part_1",
+                "position": [-400, -200],
+                "scale": 1
+            },
+            {
+                "id": "title_part_2",
+                "position": [490, -200],
+                "scale": 0.8
+            },
+            {
+                "id": "title_part_3",
+                "position": [90, -200],
+                "scale": 0.5
+            }
+        ],
+        "save_slots": [
+            {
+                "id": "title_part_1",
+                "position": [-400, -200],
+                "scale": 1
+            },
+            {
+                "id": "title_part_2",
+                "position": [490, -200],
+                "scale": 0.8
+            },
+            {
+                "id": "title_part_3",
+                "position": [90, -200],
+                "scale": 0.5
+            }
+        ]
+    }
+}

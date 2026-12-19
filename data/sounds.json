@@ -1,0 +1,14 @@
+{
+    "music": [
+        {
+            "name": "background_1",
+            "path": "background_1"
+        }
+    ],
+    "sounds": [
+        {
+            "name": "btn_click_1",
+            "path": "btn_click_1"
+        }
+    ]
+}

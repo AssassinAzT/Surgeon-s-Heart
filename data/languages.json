@@ -1,0 +1,26 @@
+{
+    "EN": {
+        "en": "en",
+        "pl": "pl",
+        "start": "Start",
+        "options": "Options",
+        "quit": "Quit",
+        "title_screen": "Title Screen",
+        "return": "Return",
+        "options.music": "Play background music.",
+        "options.sounds": "Play sound effects.",
+        "options.language": "Language",
+        "save_slots": "Save slots"
+    },
+    "PL": {
+        "start": "Start",
+        "options": "Opcje",
+        "quit": "Wyjdź",
+        "title_screen": "Ekran Tytułowy",
+        "return": "Wróć",
+        "options.music": "Graj muzyke w tle.",
+        "options.sounds": "Graj efekty dźwiekowe.",
+        "options.language": "Język",
+        "save_slots": "Miejsce Zapisu"
+    }
+}
