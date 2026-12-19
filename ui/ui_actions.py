@@ -28,7 +28,7 @@ class UIActions:
             self.open_scene(lastscene)
 
     def select_save_slot(self, data):
-        print('Chose save '+data)
+        print('Chose save '+str(data))
 
     def toggle(self, data):
         if data.get('type')=='audio':

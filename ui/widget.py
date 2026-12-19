@@ -61,9 +61,14 @@ class Widget:
             text_content["color"]
         )
 
+        POS_SCALE = (
+            1920 / self.game.SCREEN_SIZE[0],
+            1080 / self.game.SCREEN_SIZE[1]
+        )
+
         pos = (
-            self.game.SCREEN_SIZE[0] // 2 + self.pos[0],
-            self.game.SCREEN_SIZE[1] // 2 + self.pos[1]
+            (self.game.SCREEN_SIZE[0] // 2 + self.pos[0]) * POS_SCALE[0],
+            (self.game.SCREEN_SIZE[1] // 2 + self.pos[1]) * POS_SCALE[1]
         )
 
         text_rect = text.get_rect(center=pos)
@@ -86,9 +91,14 @@ class Widget:
             text_content["color"]
         )
 
+        POS_SCALE = (
+            1920 / self.game.SCREEN_SIZE[0],
+            1080 / self.game.SCREEN_SIZE[1]
+        )
+
         pos = (
-            self.game.SCREEN_SIZE[0] // 2 + self.pos[0] + self.image.get_size()[0] + 20, #type: ignore
-            self.game.SCREEN_SIZE[1] // 2 + self.pos[1] - text.get_rect()[3]/2
+            (self.game.SCREEN_SIZE[0] // 2 + self.pos[0] + self.image.get_size()[0] + 20) * POS_SCALE[0], #type: ignore
+            (self.game.SCREEN_SIZE[1] // 2 + self.pos[1] - text.get_rect()[3]/2) * POS_SCALE[1]
         )
 
         text_rect = text.get_rect(topleft=pos)
@@ -101,9 +111,14 @@ class Widget:
                 self.scale
             )
 
+            POS_SCALE = (
+                1920 / self.game.SCREEN_SIZE[0],
+                1080 / self.game.SCREEN_SIZE[1]
+            )
+
             pos = (
-                self.game.SCREEN_SIZE[0] // 2 + self.pos[0],
-                self.game.SCREEN_SIZE[1] // 2 + self.pos[1]
+                (self.game.SCREEN_SIZE[0] // 2 + self.pos[0]) * POS_SCALE[0],
+                (self.game.SCREEN_SIZE[1] // 2 + self.pos[1]) * POS_SCALE[1]
             )
 
             self.rect = image.get_rect(center=pos)
