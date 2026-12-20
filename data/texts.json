@@ -9,6 +9,20 @@
                 "color": [255,255,255]
             },
             "align": "center"
+        },
+        {
+            "bind": {
+                "manager": "game",
+                "get": "fps"
+            },
+            "prefix": "fps: ",
+            "position":  [-850, -520],
+            "font": {
+                "font": "Silkscreen-Regular",
+                "size": 20,
+                "color": [255,255,255]
+            },
+            "align": "midleft"
         }
     ],
     "options": [

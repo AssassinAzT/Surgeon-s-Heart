@@ -10,7 +10,11 @@
         "options.music": "Play background music.",
         "options.sounds": "Play sound effects.",
         "options.language": "Language",
-        "save_slots": "Save slots"
+        "save_slots": "Save slots",
+        "save": "save",
+        "days": "days",
+        "progress": "progress",
+        "cash": "cash"
     },
     "PL": {
         "start": "Start",
@@ -21,6 +25,10 @@
         "options.music": "Graj muzyke w tle.",
         "options.sounds": "Graj efekty dźwiekowe.",
         "options.language": "Język",
-        "save_slots": "Miejsce Zapisu"
+        "save_slots": "Miejsce Zapisu",
+        "save": "zapis",
+        "days": "dni",
+        "progress": "progres",
+        "cash": "kasa"
     }
 }

@@ -28,3 +28,23 @@ class SaveManager:
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
 
+    def getData(self, payload):
+            print("getting data with payload: ", payload)
+            
+            save = payload.get("from")
+            item = payload.get("item")
+
+            saveData = {}
+
+            path = self.save_dir / save
+            with open(path) as f:
+                saveData = json.load(f) 
+
+            result = {
+                "save": save,
+                "item": item,
+                "value": saveData.get(item)
+            }
+    
+            return result
+

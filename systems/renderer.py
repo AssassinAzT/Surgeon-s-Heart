@@ -33,7 +33,40 @@ class Renderer:
                 / (text_data["font"]["font"] + ".ttf")
             )
             font = pg.font.Font(str(font_path), text_data["font"]["size"])
-            text = font.render(self.game.language_manager.t(text_data.get('content')), True, text_data["font"]["color"])
+
+            bind = False
+            try:
+                bind = text_data["bind"]
+            except:
+                pass
+
+            text_ctx = ""
+            if not bind:
+                text_ctx: str = self.game.language_manager.t(text_data["content"])
+            else: #^ RETRIEVE NEEDED DATA FROM SET MANAGER
+                payload = {
+                    "from": bind.get("from"),
+                    "item": bind.get("get")
+                }
+    
+                print("getting data from manager: ", bind.get("manager"), " with 'from': ", bind.get("from"), " as item: ", bind.get("get"))
+
+                if bind.get("manager")!="game":
+                    result = getattr(self.game, bind.get("manager")).getData(payload)
+                    text_ctx = result.get("value")
+                else:
+                    result = self.game.getData(payload)
+                    text_ctx = result.get("value")
+    
+    
+            sufix = text_data.get("suffix") if text_data.get("suffix") else ""
+            prefix = text_data.get("prefix") if text_data.get("prefix") else ""
+    
+            text = font.render(
+                prefix+str(text_ctx)+sufix,
+                True,
+                text_data["font"]["color"]
+            )
 
             POS_SCALE = (
                 1920 / self.game.SCREEN_SIZE[0],

@@ -1,9 +1,0 @@
-saveSlot1=
-days:0
-cash:10
-saveSlot2=
-days:0
-cash:0
-saveSlot3=
-days:0
-cash:0
