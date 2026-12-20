@@ -70,7 +70,6 @@ class Widget:
                 "item": bind.get("get")
             }
 
-            print("getting data from manager: ", bind.get("manager"), " with 'from': ", bind.get("from"), " as item: ", bind.get("get"))
 
             result = getattr(self.game, bind.get("manager")).getData(payload)
             text_ctx = result.get("value")
@@ -86,8 +85,8 @@ class Widget:
         )
 
         POS_SCALE = (
-            1920 / self.game.SCREEN_SIZE[0],
-            1080 / self.game.SCREEN_SIZE[1]
+            self.game.SCREEN_SIZE[0] / 1920,
+            self.game.SCREEN_SIZE[1] / 1080
         )
 
         pos = (
@@ -124,7 +123,6 @@ class Widget:
                 "item": bind.get("get")
             }
 
-            print("getting data from manager: ", bind.get("manager"), " with 'from': ", bind.get("from"), " as item: ", bind.get("get"))
 
             result = getattr(self.game, bind.get("manager")).getData(payload)
             text_ctx = result.get("value")
@@ -140,8 +138,8 @@ class Widget:
         )
 
         POS_SCALE = (
-            1920 / self.game.SCREEN_SIZE[0],
-            1080 / self.game.SCREEN_SIZE[1]
+            self.game.SCREEN_SIZE[0] / 1920,
+            self.game.SCREEN_SIZE[1] / 1080
         )
 
         pos = (
@@ -179,8 +177,6 @@ class Widget:
                     "item": bind.get("get")
                 }
 
-                print("getting data from manager: ", bind.get("manager"), " with 'from': ", bind.get("from"), " as item: ", bind.get("get"))
-
                 result = getattr(self.game, bind.get("manager")).getData(payload)
                 text_content = result.get("value")
 
@@ -195,16 +191,14 @@ class Widget:
             )
     
             POS_SCALE = (
-                1920 / self.game.SCREEN_SIZE[0],
-                1080 / self.game.SCREEN_SIZE[1]
+                self.game.SCREEN_SIZE[0] / 1920,
+                self.game.SCREEN_SIZE[1] / 1080
             )
     
             pos = (
                 (self.game.SCREEN_SIZE[0] // 2 + self.pos[0] + self.image.get_size()[0] + text_line["offset"][0]) * POS_SCALE[0], #type: ignore
                 (self.game.SCREEN_SIZE[1] // 2 + self.pos[1] - text.get_rect()[3]/2 + text_line["offset"][1]) * POS_SCALE[1]
             )
-
-            print(text_line.get("align"))
     
             text_rect = text.get_rect()
             setattr(text_rect, text_line.get("align"), pos)
@@ -220,8 +214,8 @@ class Widget:
             )
 
             POS_SCALE = (
-                1920 / self.game.SCREEN_SIZE[0],
-                1080 / self.game.SCREEN_SIZE[1]
+                self.game.SCREEN_SIZE[0] / 1920,
+                self.game.SCREEN_SIZE[1] / 1080
             )
 
             pos = (

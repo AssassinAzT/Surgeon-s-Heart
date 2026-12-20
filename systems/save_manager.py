@@ -29,7 +29,6 @@ class SaveManager:
             return json.load(f)
 
     def getData(self, payload):
-            print("getting data with payload: ", payload)
             
             save = payload.get("from")
             item = payload.get("item")

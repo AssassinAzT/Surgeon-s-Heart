@@ -48,8 +48,7 @@ class Renderer:
                     "from": bind.get("from"),
                     "item": bind.get("get")
                 }
-    
-                print("getting data from manager: ", bind.get("manager"), " with 'from': ", bind.get("from"), " as item: ", bind.get("get"))
+
 
                 if bind.get("manager")!="game":
                     result = getattr(self.game, bind.get("manager")).getData(payload)
@@ -69,8 +68,8 @@ class Renderer:
             )
 
             POS_SCALE = (
-                1920 / self.game.SCREEN_SIZE[0],
-                1080 / self.game.SCREEN_SIZE[1]
+                self.game.SCREEN_SIZE[0] / 1920,
+                self.game.SCREEN_SIZE[1] / 1080
             )
 
             pos = (
