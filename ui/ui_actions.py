@@ -1,3 +1,5 @@
+import webbrowser
+
 class UIActions:
     def __init__(self, game) -> None:
         self.game = game
@@ -8,7 +10,8 @@ class UIActions:
             "go_back": self.go_back,
             "select_save_slot": self.select_save_slot,
             "toggle": self.toggle,
-            "switch": self.switch
+            "switch": self.switch,
+            "open_website": self.open_website
         }
 
     def execute(self, action, data=None):
@@ -39,6 +42,9 @@ class UIActions:
         match data.get('type'):
             case 'language':
                 self.game.language_manager.changeLanguage()
+
+    def open_website(self, data):
+        webbrowser.open(data)
 
     def quit_game(self, data=None):
         self.game.running=False

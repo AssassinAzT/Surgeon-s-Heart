@@ -1,0 +1,13 @@
+{
+    "audio": [
+        {
+            "name": "play_music",
+            "value": true
+        },
+        {
+            "name": "play_sounds",
+            "value": true
+        }
+    ],
+    "language": "EN"
+}

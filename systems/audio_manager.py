@@ -8,8 +8,8 @@ class AudioManager:
         self.game = game
         self.assets_path = Path(__file__).parent.parent / "assets"
         self.play_sounds = True
-        self.play_music = True
-        self.last_song = None
+        self.play_music = False
+        self.last_song = "menu_music"
         self.is_playing_music = False
         pg.mixer.init()
 
@@ -18,11 +18,12 @@ class AudioManager:
             pg.mixer.music.stop()
             self.is_playing_music = False
         elif not self.is_playing_music:
-            self.playMusic()
+            self.loadAndPlay(self.last_song)
 
     def playMusic(self, loops=-1):
         if self.play_music:
             pg.mixer.music.play(loops)
+
             self.is_playing_music = True
 
     def loadMusicTrack(self, track):
@@ -34,6 +35,8 @@ class AudioManager:
             path = self.assets_path / "sounds" / "music" / f"{track}.mp3"
             pg.mixer.music.load(str(path))
             pg.mixer.music.play(loops)
+
+            self.last_song = track
             self.is_playing_music = True
 
     def playSound(self, sfx):

@@ -25,7 +25,9 @@ class UIManager:
 
     def update(self, dt):
         for widget in self.widgets.values():
-            widget.update(dt)
+            if hasattr(widget, "update"):
+                widget.update(dt)
+            widget.update_anim(dt)
 
     def draw(self):
         for widget in self.widgets.values():

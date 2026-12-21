@@ -14,7 +14,8 @@
         "save": "save",
         "days": "days",
         "progress": "progress",
-        "cash": "cash"
+        "cash": "cash",
+        "join.dc": "Join Discord"
     },
     "PL": {
         "start": "Start",
@@ -29,6 +30,7 @@
         "save": "zapis",
         "days": "dni",
         "progress": "progres",
-        "cash": "kasa"
+        "cash": "kasa",
+        "join.dc": "Dołącz na Discorda"
     }
 }

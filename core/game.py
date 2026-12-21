@@ -2,7 +2,7 @@ import pygame as pg
 import sys
 
 #? SYSTEMS
-from systems import (asset_manager, audio_manager, save_manager, screen_manager, renderer, language_manager)
+from systems import (asset_manager, audio_manager, save_manager, screen_manager, renderer, language_manager, animation_manager)
 from ui import ui_manager, ui_actions
 from core import config_manager
 
@@ -28,12 +28,13 @@ class Game:
         # Managers
         self.asset_manager = asset_manager.AssetManager(self)
         self.audio_manager = audio_manager.AudioManager(self)
+        self.language_manager = language_manager.LanguageManager(self)
         self.save_manager = save_manager.SaveManager(self)
         self.scene_manager = screen_manager.SceneManager(self)
         self.ui = ui_manager.UIManager(self)
         self.renderer = renderer.Renderer(self)
         self.ui_actions = ui_actions.UIActions(self)
-        self.language_manager = language_manager.LanguageManager(self)
+        self.animation_manager = animation_manager.AnimationManager(self)
 
         self.scene_manager.change_scene('title')
 

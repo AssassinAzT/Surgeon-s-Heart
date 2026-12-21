@@ -4,7 +4,7 @@ class Switch(Widget):
     def __init__(self, game, config):
         super().__init__(game, config)
 
-        self.value = None
+        self.value = config.get("value")
 
     def switch(self):
         options = list(self.config.get('options'))
@@ -18,6 +18,6 @@ class Switch(Widget):
 
         self.update()
 
-    def update(self):
+    def update(self, dt=0):
         self.config["value"] = self.value
         self.config["text"]["content"] = self.value

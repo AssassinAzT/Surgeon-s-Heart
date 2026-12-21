@@ -7,11 +7,13 @@ class Toggle(Widget):
         self.checked = config.get('checked')
         self.desc = config.get('label')
 
+        self.update()
+
     def toggle(self):
         self.checked = not self.checked
         self.update()
 
-    def update(self):
+    def update(self, dt=0):
         self.config["checked"] = self.checked
         self.config["image"] = "toggle_"+str(self.checked).lower()
 

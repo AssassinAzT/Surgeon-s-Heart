@@ -58,6 +58,26 @@
           "function": "quit_game"
         }
       }
+    },
+    {
+      "id": "discord",
+      "type": "button",
+      "pos": [-850, 470],
+      "scale": 0.2,
+      "image": "discord",
+      "title": {
+        "content": "join.dc",
+        "font": "Silkscreen-Regular",
+        "size": 30,
+        "color": [255,255,255],
+        "align": "center"
+      },
+      "action": {
+        "onclick": {
+          "function": "open_website",
+          "args": "https://discord.gg/j7kfgSJqA"
+        }
+      }
     }
   ],
   "options": [

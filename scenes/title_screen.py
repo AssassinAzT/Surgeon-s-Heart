@@ -14,5 +14,6 @@ class TitleScreen(Scene):
 
     def draw(self):
         self.game.renderer.draw_scene_images(self.name)
+        self.game.ui.update(self.game.dt)
         self.game.ui.draw()
         self.game.renderer.draw_scene_texts(self.name)

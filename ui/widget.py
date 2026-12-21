@@ -11,6 +11,13 @@ class Widget:
         self.image = None
         self.rect = None
 
+        self.transform = {
+            "scaled": False,
+            "hover": False,
+            "original_scale": self.config["scale"],
+            "target_scale": self.config["scale"]
+        }
+
         if "image" in config:
             self.image = self.game.asset_manager.get_image(
                 config["image"]
@@ -20,12 +27,18 @@ class Widget:
         self.scale = config.get("scale", 1)
 
     def handle_event(self, event):
-        if event.type == pg.MOUSEBUTTONDOWN and event.button == 1:
+        if event.type == pg.MOUSEBUTTONUP and event.button == 1:
             action = self.config.get("action", {}).get("onclick")
 
             if self.rect and self.rect.collidepoint(event.pos):
                 if action:
                     self.active("onclick")
+
+        if hasattr(event, "pos"):
+            if self.rect and self.rect.collidepoint(event.pos):
+                self.game.animation_manager.hover(self)  
+            else:
+                self.game.animation_manager.leave(self)
 
     def active(self, event):
         action = self.config.get("action", {}).get(event)
@@ -43,6 +56,40 @@ class Widget:
                 action["function"],
                 action.get("args")
             )
+
+    def displayTitle(self):
+        text_content = self.config["title"]
+
+        font = pg.font.Font(
+            str(
+                Path(__file__).parent.parent
+                / "assets" / "font" / (text_content["font"] + ".ttf")
+            ),
+            text_content["size"]
+        )
+
+        text_ctx = self.game.language_manager.t(
+            text_content["content"]
+        )
+
+        suffix = text_content.get("suffix", "")
+        prefix = text_content.get("prefix", "")
+
+        text = font.render(
+            prefix + str(text_ctx) + suffix,
+            True,
+            text_content["color"],
+            [30,30,30]
+        )
+
+        mouse_x, mouse_y = pg.mouse.get_pos()
+
+        text_rect = text.get_rect()
+
+        # Position tooltip slightly away from cursor
+        text_rect.topleft = (mouse_x - 0, mouse_y - 30)
+
+        self.game.screen.blit(text, text_rect)
 
     def displayText(self):
         text_content = self.config["text"]
@@ -95,6 +142,7 @@ class Widget:
         )
 
         text_rect = text.get_rect()
+    
         setattr(text_rect, text_content.get("align"), pos)
 
         self.game.screen.blit(text, text_rect)
@@ -208,10 +256,7 @@ class Widget:
 
     def draw(self):
         if self.image is not None:
-            image = pg.transform.scale_by(
-                self.image,
-                self.scale
-            )
+            image = pg.transform.scale_by(self.image, self.scale)
 
             POS_SCALE = (
                 self.game.SCREEN_SIZE[0] / 1920,
@@ -224,7 +269,6 @@ class Widget:
             )
 
             self.rect = image.get_rect(center=pos)
-
             self.game.screen.blit(image, self.rect)
 
         if self.config.get("text"):
@@ -235,3 +279,27 @@ class Widget:
 
         if self.config.get("texts"):
             self.displayTextLines()
+
+        if self.transform.get("hover") and self.config.get("title"):
+            self.displayTitle()
+
+
+    def update_anim(self, dt):
+        
+
+        if self.image is None:
+            return
+
+        mouse_pos = pg.mouse.get_pos()
+
+        if self.rect and self.rect.collidepoint(mouse_pos):
+            if pg.mouse.get_pressed()[0]:
+                self.game.animation_manager.active(self)
+            else:
+                self.game.animation_manager.hover(self)
+        else:
+            self.game.animation_manager.leave(self)
+
+        self.game.animation_manager.update(self, dt)
+
+        print(self.id, self.transform["hover"], self.rect)

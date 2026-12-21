@@ -8,7 +8,8 @@
         "btn_bg1":      "btn_bg1.png",
         "toggle_false": "toggle_false.png",
         "toggle_true":  "toggle_true.png",
-        "switch_bg1":   "switch_bg1.png"
+        "switch_bg1":   "switch_bg1.png",
+        "discord":      "discord_icon.webp"
     },
     "scenes": {
 
@@ -28,7 +29,6 @@
                 "position": [90, -200],
                 "scale": 0.5
             }
-    
         ],
         "options": [
             {

@@ -16,6 +16,23 @@ class SaveManager:
         save_dir.mkdir(parents=True, exist_ok=True)
         self.save_dir = save_dir
 
+        self.loadPrefrences()
+
+    def loadPrefrences(self):
+        with open(self.save_dir / "prefrences.json", "r") as f:
+            data = json.load(f)
+
+            # Audio
+            for pref in data.get("audio"):
+                print(pref)
+                setattr(self.game.audio_manager, pref.get("name"), pref.get("value"))
+
+            setattr(self.game.language_manager, "language", data.get("language"))
+
+
+    def savePrefrences(self):
+        pass
+
     def saveFile(self, data, slot):
         path = self.save_dir / f"save_{slot}.json"
 
