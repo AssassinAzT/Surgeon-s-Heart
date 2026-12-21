@@ -11,7 +11,7 @@ Handled Languages: <br />
 1. Clone the Repository
 
 ```bash
-$ git clone git://github.com/SpringSource/spring-data-graph-examples.git
+$ git clone https://github.com/AssassinAzT/Surgeon-s-Heart.git
 ```
 
 2. Go to the cloned repo dir
